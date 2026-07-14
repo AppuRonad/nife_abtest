@@ -1,0 +1,60 @@
+app = "your-app-name"
+github = "https://github.com/YOUR_GITHUB_USERNAME/nife-abtest-demo-app"
+kill_signal = "SIGINT"
+kill_timeout = 5
+
+[build]
+  builtin = "GitHub"
+
+[env]
+  # REQUIRED: set these to match the appName / orgSlug you use when you
+  # configure A/B testing for this app on the nife.io dashboard. The
+  # tracking calls in src/tracking.js send these on every view/conversion
+  # so GetABTestResults can find the right ConfigMap.
+  REACT_APP_APP_NAME = "your-app-name"
+  REACT_APP_ORG_SLUG = "your-org-slug"
+
+  # NOT set here on purpose: REACT_APP_VARIANT. nife.io's A/B testing
+  # deployment logic injects this automatically per-variant ("a" on the
+  # primary/variant-a Deployment, "b" on the cloned variant-b Deployment) —
+  # see addVariantIdentity() in service/deployment_strategy.go. Setting it
+  # here would override that and make both variants report as the same one.
+
+[experimental]
+  allowed_public_ports = []
+  auto_rollback = true
+
+[[services]]
+  external_port = "80"
+  http_checks = []
+  internal_port = "3000"
+  protocol = "tcp"
+  routing_policy = "latency"
+  script_checks = []
+
+  [services.concurrency]
+    hard_limit = 25
+    soft_limit = 20
+    type = "connections"
+
+  [services.limits]
+    cpu = "500m"
+    memory = "1Gi"
+
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80
+
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
+
+  [services.requests]
+    cpu = "250m"
+    memory = "512Mi"
+
+  [[services.tcp_checks]]
+    grace_period = "1s"
+    interval = "15s"
+    restart_limit = 6
+    timeout = "2s"
