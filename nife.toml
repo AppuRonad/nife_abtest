@@ -11,8 +11,8 @@ kill_timeout = 5
   # configure A/B testing for this app on the nife.io dashboard. The
   # tracking calls in src/tracking.js send these on every view/conversion
   # so GetABTestResults can find the right ConfigMap.
-  REACT_APP_APP_NAME = "your-app-name"
-  REACT_APP_ORG_SLUG = "your-org-slug"
+  REACT_APP_APP_NAME = "abres6"
+  REACT_APP_ORG_SLUG = "chamcham1"
 
   # NOT set here on purpose: REACT_APP_VARIANT. nife.io's A/B testing
   # deployment logic injects this automatically per-variant ("a" on the
