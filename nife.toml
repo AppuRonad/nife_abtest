@@ -1,5 +1,5 @@
 app = "your-app-name"
-github = "https://github.com/YOUR_GITHUB_USERNAME/nife-abtest-demo-app"
+github = "https://github.com/AppuRonad/nife-abtest"
 kill_signal = "SIGINT"
 kill_timeout = 5
 
